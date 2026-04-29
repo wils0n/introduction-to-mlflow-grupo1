@@ -1,5 +1,7 @@
-# filepath: /ml-pipeline-project/ml-pipeline-project/src/pipelineml.py
-import pandas as pd
+import sys
+import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 from data_loader import load_data
 from data_preparation import prepare_data
 from model_trainer import train_model
@@ -7,7 +9,7 @@ from model_registry import register_model
 
 def main():
     # Load data
-    data = load_data("D:/Proyectos/mlflow/repositorios/introduction-to-mlflow/data/in/application_data.csv")
+    data = load_data("/Users/wilson/Projects/MLOps/repositories/introduction-to-mlflow-grupo1/data/in/application_data.csv")
     
     # Prepare data
     X_train, X_test, y_train, y_test = prepare_data(data)
